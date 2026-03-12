@@ -1,0 +1,131 @@
+local G2L = {};
+local TweenService = game:GetService("TweenService")
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+
+-- 1. إعداد الواجهة الأساسية
+G2L["1"] = Instance.new("ScreenGui", Players.LocalPlayer:WaitForChild("PlayerGui"));
+G2L["1"].Name = "Gryndly_Final_💎_V1";
+G2L["1"].ResetOnSpawn = false;
+G2L["1"].DisplayOrder = 999999; 
+
+-- 2. خلفية سوداء شفافة كاملة أثناء التحميل
+local FullScreenBg = Instance.new("Frame", G2L["1"])
+FullScreenBg.Size = UDim2.new(1.5, 0, 1.5, 0) 
+FullScreenBg.Position = UDim2.new(-0.25, 0, -0.25, 0)
+FullScreenBg.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+FullScreenBg.BackgroundTransparency = 0.5 
+FullScreenBg.ZIndex = 5
+
+-- 3. كلمة Loading كبيرة في منتصف الشاشة
+local BigLoadingLabel = Instance.new("TextLabel", G2L["1"])
+BigLoadingLabel.Size = UDim2.new(0, 400, 0, 100)
+BigLoadingLabel.Position = UDim2.new(0.5, -200, 0.5, -50)
+BigLoadingLabel.BackgroundTransparency = 1
+BigLoadingLabel.Text = "Loading..."
+BigLoadingLabel.TextColor3 = Color3.fromRGB(255, 200, 0)
+BigLoadingLabel.Font = Enum.Font.GothamBold
+BigLoadingLabel.TextSize = 50 
+BigLoadingLabel.ZIndex = 10
+
+-- 4. الوميض الشامل (Flash)
+local Flash = Instance.new("Frame", G2L["1"])
+Flash.Size = UDim2.new(5, 0, 5, 0); Flash.Position = UDim2.new(-2, 0, -2, 0)
+Flash.BackgroundColor3 = Color3.fromRGB(255, 255, 255); Flash.BackgroundTransparency = 1; Flash.ZIndex = 1000000 
+
+-- 5. القائمة الرئيسية (Main UI)
+G2L["Main"] = Instance.new("Frame", G2L["1"])
+G2L["Main"].Size = UDim2.new(0, 260, 0, 45); G2L["Main"].Position = UDim2.new(0.5, -130, 0.2, 0)
+G2L["Main"].BackgroundColor3 = Color3.fromRGB(12, 12, 12); G2L["Main"].Visible = false; G2L["Main"].ClipsDescendants = true 
+Instance.new("UICorner", G2L["Main"]).CornerRadius = UDim.new(0, 12)
+
+-- [الشريط العلوي مع أيقونة الهاتف]
+local TopBar = Instance.new("Frame", G2L["Main"])
+TopBar.Size = UDim2.new(1, 0, 0, 45); TopBar.BackgroundTransparency = 1
+
+local PhoneIcon = Instance.new("TextLabel", TopBar)
+PhoneIcon.Text = "📱"
+PhoneIcon.Size = UDim2.new(0, 30, 0, 45); PhoneIcon.Position = UDim2.new(0, 10, 0, 0)
+PhoneIcon.TextColor3 = Color3.fromRGB(255, 255, 255); PhoneIcon.BackgroundTransparency = 1; PhoneIcon.TextSize = 18
+
+local Title = Instance.new("TextLabel", TopBar)
+Title.Text = "GRYNDLY HUB"; Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.Font = Enum.Font.GothamBold; Title.TextSize = 16; Title.Position = UDim2.new(0, 40, 0, 0)
+Title.Size = UDim2.new(0, 150, 1, 0); Title.BackgroundTransparency = 1; Title.TextXAlignment = Enum.TextXAlignment.Left
+
+local ToggleBtn = Instance.new("TextButton", TopBar)
+ToggleBtn.Text = "—"; ToggleBtn.TextColor3 = Color3.fromRGB(200, 200, 200); ToggleBtn.Position = UDim2.new(1, -40, 0, 0); ToggleBtn.Size = UDim2.new(0, 40, 1, 0); ToggleBtn.BackgroundTransparency = 1; ToggleBtn.Font = Enum.Font.GothamBold
+
+-- [محتوى القائمة]
+local Content = Instance.new("Frame", G2L["Main"])
+Content.Size = UDim2.new(1, 0, 0, 355); Content.Position = UDim2.new(0, 0, 0, 45); Content.BackgroundTransparency = 1
+
+-- خانة البحث
+local TargetArea = Instance.new("Frame", Content)
+TargetArea.Size = UDim2.new(0.9, 0, 0, 60); TargetArea.Position = UDim2.new(0.05, 0, 0.02, 0); TargetArea.BackgroundColor3 = Color3.fromRGB(22, 22, 22); Instance.new("UICorner", TargetArea)
+local PImg = Instance.new("ImageLabel", TargetArea)
+PImg.Size = UDim2.new(0, 45, 0, 45); PImg.Position = UDim2.new(0.05, 0, 0.12, 0); PImg.Image = "rbxassetid://15132766866"; Instance.new("UICorner", PImg).CornerRadius = UDim.new(1, 0)
+local Txt = Instance.new("TextBox", TargetArea)
+Txt.Size = UDim2.new(0.65, 0, 1, 0); Txt.Position = UDim2.new(0.28, 0, 0, 0); Txt.PlaceholderText = "put player username here"; Txt.Text = ""; Txt.TextColor3 = Color3.fromRGB(255, 255, 255); Txt.PlaceholderColor3 = Color3.fromRGB(150, 150, 150); Txt.BackgroundTransparency = 1; Txt.TextXAlignment = Enum.TextXAlignment.Left; Txt.TextScaled = true 
+
+-- إضافة الخيارات
+local function AddOpt(name, icon, y)
+    local f = Instance.new("Frame", Content)
+    f.Size = UDim2.new(0.9, 0, 0, 55); f.Position = UDim2.new(0.05, 0, y, 0); f.BackgroundColor3 = Color3.fromRGB(20, 20, 20); Instance.new("UICorner", f)
+    local i = Instance.new("TextLabel", f); i.Text = icon; i.Size = UDim2.new(0, 45, 1, 0); i.BackgroundTransparency = 1; i.TextSize = 22
+    local l = Instance.new("TextLabel", f); l.Text = name; l.Position = UDim2.new(0, 50, 0, 0); l.Size = UDim2.new(0.5, 0, 1, 0); l.TextColor3 = Color3.fromRGB(220, 220, 220); l.Font = Enum.Font.GothamBold; l.BackgroundTransparency = 1; l.TextXAlignment = Enum.TextXAlignment.Left; l.TextSize = 12 
+    local btn = Instance.new("TextButton", f); btn.Size = UDim2.new(0, 38, 0, 19); btn.Position = UDim2.new(0.82, 0, 0.35, 0); btn.BackgroundColor3 = Color3.fromRGB(45, 45, 45); btn.Text = ""; Instance.new("UICorner", btn).CornerRadius = UDim.new(1, 0)
+    local d = Instance.new("Frame", btn); d.Size = UDim2.new(0, 15, 0, 15); d.Position = UDim2.new(0.1, 0, 0.1, 0); d.BackgroundColor3 = Color3.fromRGB(255, 255, 255); Instance.new("UICorner", d).CornerRadius = UDim.new(1, 0)
+    local act = false
+    btn.MouseButton1Click:Connect(function() act = not act; d:TweenPosition(act and UDim2.new(0.5, 0, 0.1, 0) or UDim2.new(0.1, 0, 0.1, 0), "Out", "Quad", 0.1); btn.BackgroundColor3 = act and Color3.fromRGB(255, 200, 0) or Color3.fromRGB(45, 45, 45) end)
+end
+
+AddOpt("Freeze Trade", "❄️", 0.20)
+AddOpt("Force Accept", "🔒", 0.38)
+AddOpt("Auto Put Best Brainrots", "💎", 0.56) -- الألماسة هنا 💎
+
+-- معلومات الحالة 
+local executor = (identifyexecutor and identifyexecutor()) or "Unknown"
+local playerUser = Players.LocalPlayer.Name
+local infoText = Instance.new("TextLabel", Content)
+infoText.Size = UDim2.new(0.9, 0, 0, 70); infoText.Position = UDim2.new(0.05, 0, 0.73, 0); infoText.BackgroundTransparency = 1; infoText.TextColor3 = Color3.fromRGB(255, 255, 0); infoText.Font = Enum.Font.Code; infoText.TextSize = 10; infoText.TextXAlignment = Enum.TextXAlignment.Left
+infoText.Text = "> GRYNDLY_V1_ONLINE\n> Executor: " .. executor .. "\n> Receiver: " .. playerUser .. "\n> SECURE_MODE_ACTIVE"
+
+-- [منطق السحب]
+local dragToggle, dragStart, startPos
+G2L["Main"].InputBegan:Connect(function(input)
+    if (input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch) then
+        dragToggle = true; dragStart = input.Position; startPos = G2L["Main"].Position
+    end
+end)
+UIS.InputChanged:Connect(function(input)
+    if dragToggle and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+        local delta = input.Position - dragStart
+        G2L["Main"].Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    end
+end)
+UIS.InputEnded:Connect(function(input) if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then dragToggle = false end end)
+
+-- [التشغيل]
+task.spawn(function()
+    task.wait(3)
+    BigLoadingLabel:Destroy()
+    FullScreenBg:Destroy()
+    Flash.BackgroundTransparency = 0
+    G2L["Main"].Visible = true
+    TweenService:Create(Flash, TweenInfo.new(0.8), {BackgroundTransparency = 1}):Play()
+end)
+
+ToggleBtn.MouseButton1Click:Connect(function()
+    local isMaximized = G2L["Main"].Size.Y.Offset > 50
+    local targetSize = isMaximized and UDim2.new(0, 260, 0, 45) or UDim2.new(0, 260, 0, 400)
+    TweenService:Create(G2L["Main"], TweenInfo.new(0.3), {Size = targetSize}):Play()
+    ToggleBtn.Text = isMaximized and "—" or "X"
+end)
+
+Txt.FocusLost:Connect(function()
+    pcall(function()
+        local id = Players:GetUserIdFromNameAsync(Txt.Text)
+        PImg.Image = "https://www.roblox.com/headshot-thumbnail/image?userId="..id.."&width=420&height=420&format=png"
+    end)
+end)
